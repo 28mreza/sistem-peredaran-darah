@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Peredaran Darah - Belajar Interaktif</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="heart-beat">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <p>Memuat...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-heartbeat"></i>
+            <span>Sistem Peredaran Darah</span>
+        </div>
+        <button class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="#flipbook" class="nav-link"><i class="fas fa-book-open"></i> Materi</a></li>
+            <li><a href="#media3d" class="nav-link"><i class="fas fa-cube"></i> Media 3D</a></li>
+            <li><a href="#game" class="nav-link"><i class="fas fa-gamepad"></i> Asesmen</a></li>
+            <li><a href="#refleksi" class="nav-link"><i class="fas fa-heart"></i> Refleksi</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section home-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Selamat Datang di <span class="highlight">Dunia Jantung</span></h1>
+                    <p class="hero-subtitle">Mari belajar tentang sistem peredaran darah dengan cara yang menyenangkan!</p>
+                    <div class="hero-features">
+                        <div class="feature-card" onclick="navigateTo('flipbook')">
+                            <div class="feature-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3>Flipbook Materi</h3>
+                            <p>Baca materi dengan tampilan buku digital yang interaktif</p>
+                        </div>
+                        <div class="feature-card" onclick="navigateTo('media3d')">
+                            <div class="feature-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <h3>Media 3D</h3>
+                            <p>Eksplorasi jantung dalam tampilan 3 dimensi</p>
+                        </div>
+                        <div class="feature-card" onclick="navigateTo('game')">
+                            <div class="feature-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h3>Game Asesmen</h3>
+                            <p>Uji pemahamanmu dengan permainan seru</p>
+                        </div>
+                        <div class="feature-card" onclick="navigateTo('refleksi')">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3>Refleksi</h3>
+                            <p>Dengarkan pesan dari jantung untuk menjaga kesehatan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-animation">
+                    <div class="heart-container">
+                        <div class="animated-heart">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="blood-cells">
+                            <span class="cell cell-1"></span>
+                            <span class="cell cell-2"></span>
+                            <span class="cell cell-3"></span>
+                            <span class="cell cell-4"></span>
+                            <span class="cell cell-5"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flipbook Section -->
+        <section id="flipbook" class="section flipbook-section">
+            <div class="section-header">
+                <h2><i class="fas fa-book-open"></i> Flipbook Materi</h2>
+                <p>Pelajari sistem peredaran darah dengan buku digital interaktif</p>
+            </div>
+            <div class="flipbook-container">
+                <div class="flipbook-controls">
+                    <button id="prevPage" class="flip-btn"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                    <span class="page-info">Halaman <span id="currentPage">1</span> dari <span id="totalPages">10</span></span>
+                    <button id="nextPage" class="flip-btn">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="flipbook" id="flipbook">
+                    <!-- Pages will be dynamically generated -->
+                </div>
+                <div class="flipbook-nav-dots" id="flipbookDots">
+                    <!-- Dots will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Media Section -->
+        <section id="media3d" class="section media3d-section">
+            <div class="section-header">
+                <h2><i class="fas fa-cube"></i> Media 3D Interaktif</h2>
+                <p>Sentuh dan putar untuk melihat detail jantung</p>
+            </div>
+            <div class="media3d-container">
+                <div class="canvas-container" id="canvas3d">
+                    <!-- Three.js canvas will be inserted here -->
+                    <!-- Marker Toggle Button -->
+                    <div class="canvas-controls">
+                        <button class="canvas-ctrl-btn" id="toggleMarkersBtn" title="Tampilkan/Sembunyikan Penanda">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Penanda</span>
+                        </button>
+                        <button class="canvas-ctrl-btn" id="resetViewBtn" title="Reset Tampilan">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="info-panel" id="infoPanel">
+                    <h3 id="partTitle">Jantung Manusia</h3>
+                    <p id="partDescription">Sentuh bagian jantung atau klik penanda untuk melihat informasi detail. Gunakan jari untuk memutar model 3D.</p>
+                    <div class="part-buttons">
+                        <button class="part-btn" data-part="atrium-kanan">Atrium Kanan</button>
+                        <button class="part-btn" data-part="atrium-kiri">Atrium Kiri</button>
+                        <button class="part-btn" data-part="ventrikel-kanan">Ventrikel Kanan</button>
+                        <button class="part-btn" data-part="ventrikel-kiri">Ventrikel Kiri</button>
+                        <button class="part-btn" data-part="aorta">Aorta</button>
+                        <button class="part-btn" data-part="vena-kava">Vena Kava</button>
+                        <button class="part-btn" data-part="arteri-pulmonalis">Arteri Pulmonalis</button>
+                        <button class="part-btn" data-part="vena-pulmonalis">Vena Pulmonalis</button>
+                    </div>
+                </div>
+                <div class="circulation-info">
+                    <h4>Jenis Peredaran Darah</h4>
+                    <div class="circulation-cards">
+                        <div class="circ-card" id="peredaran-besar">
+                            <div class="circ-icon"><i class="fas fa-arrows-alt"></i></div>
+                            <h5>Peredaran Besar</h5>
+                            <p>Jantung → Seluruh Tubuh → Jantung</p>
+                        </div>
+                        <div class="circ-card" id="peredaran-kecil">
+                            <div class="circ-icon"><i class="fas fa-lungs"></i></div>
+                            <h5>Peredaran Kecil</h5>
+                            <p>Jantung → Paru-paru → Jantung</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Assessment Section -->
+        <section id="game" class="section game-section">
+            <div class="section-header">
+                <h2><i class="fas fa-gamepad"></i> Asesmen Berbasis Game</h2>
+                <p>Uji pemahamanmu dengan permainan interaktif!</p>
+            </div>
+            <div class="game-container">
+                <div class="game-menu" id="gameMenu">
+                    <h3>Pilih Permainan</h3>
+                    <div class="game-options">
+                        <div class="game-option" onclick="startGame('quiz')">
+                            <div class="game-icon"><i class="fas fa-question-circle"></i></div>
+                            <h4>Kuis Interaktif</h4>
+                            <p>Jawab pertanyaan tentang sistem peredaran darah</p>
+                            <span class="game-badge">10 Soal</span>
+                        </div>
+                        <div class="game-option" onclick="startGame('matching')">
+                            <div class="game-icon"><i class="fas fa-puzzle-piece"></i></div>
+                            <h4>Cocokkan Gambar</h4>
+                            <p>Pasangkan nama dengan bagian jantung</p>
+                            <span class="game-badge">8 Pasangan</span>
+                        </div>
+                        <div class="game-option" onclick="startGame('dragdrop')">
+                            <div class="game-icon"><i class="fas fa-hand-pointer"></i></div>
+                            <h4>Drag & Drop</h4>
+                            <p>Susun urutan peredaran darah</p>
+                            <span class="game-badge">2 Level</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Game -->
+                <div class="game-area" id="quizGame" style="display: none;">
+                    <div class="game-header">
+                        <button class="back-btn" onclick="backToMenu()"><i class="fas fa-arrow-left"></i> Kembali</button>
+                        <div class="game-score">Skor: <span id="quizScore">0</span></div>
+                        <div class="game-progress">
+                            <span id="quizProgress">1</span>/10
+                        </div>
+                    </div>
+                    <div class="quiz-container">
+                        <div class="quiz-question" id="quizQuestion">
+                            <!-- Question will be inserted here -->
+                        </div>
+                        <div class="quiz-options" id="quizOptions">
+                            <!-- Options will be inserted here -->
+                        </div>
+                        <div class="quiz-feedback" id="quizFeedback"></div>
+                    </div>
+                </div>
+
+                <!-- Matching Game -->
+                <div class="game-area" id="matchingGame" style="display: none;">
+                    <div class="game-header">
+                        <button class="back-btn" onclick="backToMenu()"><i class="fas fa-arrow-left"></i> Kembali</button>
+                        <div class="game-score">Pasangan: <span id="matchScore">0</span>/8</div>
+                        <div class="game-timer">Waktu: <span id="matchTimer">00:00</span></div>
+                    </div>
+                    <div class="matching-container" id="matchingContainer">
+                        <!-- Matching cards will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Drag & Drop Game -->
+                <div class="game-area" id="dragdropGame" style="display: none;">
+                    <div class="game-header">
+                        <button class="back-btn" onclick="backToMenu()"><i class="fas fa-arrow-left"></i> Kembali</button>
+                        <div class="game-level">Level: <span id="ddLevel">1</span></div>
+                        <button class="check-btn" onclick="checkDragDropAnswer()"><i class="fas fa-check"></i> Periksa</button>
+                    </div>
+                    <div class="dragdrop-container">
+                        <h4 id="ddInstruction">Susun urutan peredaran darah besar!</h4>
+                        <div class="drop-zone" id="dropZone">
+                            <!-- Drop zones will be inserted here -->
+                        </div>
+                        <div class="drag-items" id="dragItems">
+                            <!-- Draggable items will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Result -->
+                <div class="game-result" id="gameResult" style="display: none;">
+                    <div class="result-content">
+                        <div class="result-icon" id="resultIcon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 id="resultTitle">Selamat!</h3>
+                        <p id="resultMessage">Kamu mendapat skor yang bagus!</p>
+                        <div class="result-score" id="resultScore">
+                            <span class="score-label">Skor Akhir</span>
+                            <span class="score-value">80</span>
+                        </div>
+                        <div class="result-stars" id="resultStars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="result-buttons">
+                            <button onclick="restartGame()"><i class="fas fa-redo"></i> Main Lagi</button>
+                            <button onclick="backToMenu()"><i class="fas fa-list"></i> Menu Game</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection Section -->
+        <section id="refleksi" class="section refleksi-section">
+            <div class="section-header">
+                <h2><i class="fas fa-heart"></i> Refleksi</h2>
+                <p>Dengarkan pesan dari jantung untuk menjaga kesehatan</p>
+            </div>
+            <div class="refleksi-container">
+                <div class="video-container">
+                    <div class="talking-heart" id="talkingHeart">
+                        <div class="heart-character">
+                            <div class="heart-body">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="heart-face">
+                                <div class="heart-eyes">
+                                    <span class="eye left"></span>
+                                    <span class="eye right"></span>
+                                </div>
+                                <div class="heart-mouth" id="heartMouth"></div>
+                            </div>
+                        </div>
+                        <div class="speech-bubble" id="speechBubble">
+                            <p id="heartSpeech">Hai teman-teman! Aku adalah jantungmu. Ayo dengarkan pesanku!</p>
+                        </div>
+                    </div>
+                    <div class="audio-controls">
+                        <button id="playReflection" class="play-btn">
+                            <i class="fas fa-play"></i> Putar Pesan Jantung
+                        </button>
+                        <div class="audio-progress">
+                            <div class="progress-bar" id="audioProgress"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="refleksi-content">
+                    <div class="refleksi-tabs">
+                        <button class="tab-btn active" data-tab="makanan">
+                            <i class="fas fa-apple-alt"></i> Makanan Bergizi
+                        </button>
+                        <button class="tab-btn" data-tab="aktivitas">
+                            <i class="fas fa-running"></i> Aktivitas Sehat
+                        </button>
+                        <button class="tab-btn" data-tab="emosi">
+                            <i class="fas fa-smile"></i> Kelola Emosi
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-makanan">
+                        <h3>🍎 Makanan yang Baik untuk Jantung</h3>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <div class="tip-icon">🥗</div>
+                                <h4>Sayuran Hijau</h4>
+                                <p>Bayam, brokoli, dan kangkung kaya akan vitamin dan mineral untuk jantung sehat.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🐟</div>
+                                <h4>Ikan Laut</h4>
+                                <p>Ikan salmon dan tuna mengandung omega-3 yang baik untuk kesehatan jantung.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🥜</div>
+                                <h4>Kacang-kacangan</h4>
+                                <p>Almond dan kenari membantu menurunkan kolesterol jahat.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🍇</div>
+                                <h4>Buah-buahan</h4>
+                                <p>Buah beri dan jeruk kaya antioksidan pelindung jantung.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-aktivitas">
+                        <h3>🏃 Aktivitas yang Allah Cintai</h3>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <div class="tip-icon">🕌</div>
+                                <h4>Shalat 5 Waktu</h4>
+                                <p>Gerakan shalat melatih otot dan melancarkan peredaran darah.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🚶</div>
+                                <h4>Jalan Kaki</h4>
+                                <p>Berjalan kaki ke masjid atau sekolah menyehatkan jantung.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🏊</div>
+                                <h4>Berenang</h4>
+                                <p>Olahraga yang disunahkan Rasulullah dan sangat baik untuk jantung.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🏹</div>
+                                <h4>Memanah</h4>
+                                <p>Melatih konsentrasi dan kesabaran, sunnah Rasulullah.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-emosi">
+                        <h3>😊 Menjaga Emosi dengan Baik</h3>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <div class="tip-icon">🤲</div>
+                                <h4>Berdoa & Dzikir</h4>
+                                <p>Hati tenang dengan mengingat Allah, jantung pun sehat.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">😤</div>
+                                <h4>Kelola Marah</h4>
+                                <p>Jika marah, berwudhu dan duduk. Marah berlebihan buruk untuk jantung.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">😴</div>
+                                <h4>Tidur Cukup</h4>
+                                <p>Istirahat yang cukup membantu jantung bekerja optimal.</p>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🤝</div>
+                                <h4>Berbuat Baik</h4>
+                                <p>Membantu sesama membuat hati bahagia dan jantung sehat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="refleksi-doa">
+                    <h3>🤲 Doa Menjaga Kesehatan</h3>
+                    <div class="doa-card">
+                        <p class="arabic">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي</p>
+                        <p class="translation">"Ya Allah, sehatkan badanku. Ya Allah, sehatkan pendengaranku. Ya Allah, sehatkan penglihatanku."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 Sistem Peredaran Darah - Media Pembelajaran Interaktif</p>
+            <p>Dibuat dengan <i class="fas fa-heart" style="color: #e74c3c;"></i> untuk pendidikan</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/flipbook.js"></script>
+    <script src="js/heart3d.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/reflection.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
