@@ -367,6 +367,20 @@ const Heart3DModule = (function() {
         }
     }
 
+    // Stop all audio (heartbeat and part audio)
+    function stopAllAudio() {
+        // Stop heartbeat
+        if (heartbeatAudio) {
+            heartbeatAudio.pause();
+            heartbeatAudio.currentTime = 0;
+        }
+        // Stop part audio
+        if (partAudio) {
+            partAudio.pause();
+            partAudio.currentTime = 0;
+        }
+    }
+
     // Play part audio (explanation)
     function playPartAudio(partName) {
         if (isMuted) return;
@@ -939,6 +953,7 @@ const Heart3DModule = (function() {
         toggleMute: toggleMute,
         playHeartbeat: playHeartbeat,
         stopHeartbeat: stopHeartbeat,
+        stopAllAudio: stopAllAudio,
         resetView: () => {
             if (controls) {
                 controls.reset();

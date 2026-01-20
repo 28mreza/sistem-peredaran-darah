@@ -9,6 +9,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Fullscreen Prompt Overlay -->
+    <div id="fullscreen-prompt">
+        <div class="fullscreen-content">
+            <div class="fullscreen-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <h2>Sistem Peredaran Darah</h2>
+            <p>Untuk pengalaman belajar terbaik, aplikasi ini akan ditampilkan dalam mode layar penuh</p>
+            <button id="enterFullscreenBtn" class="fullscreen-btn">
+                <i class="fas fa-expand"></i> Mulai Belajar
+            </button>
+            <button id="skipFullscreenBtn" class="skip-btn">
+                Lewati
+            </button>
+        </div>
+    </div>
+
     <!-- Loading Screen -->
     <div id="loading-screen">
         <div class="loader">
@@ -35,6 +52,9 @@
             <li><a href="#game" class="nav-link"><i class="fas fa-gamepad"></i> Asesmen</a></li>
             <li><a href="#refleksi" class="nav-link"><i class="fas fa-heart"></i> Refleksi</a></li>
         </ul>
+        <button class="fullscreen-toggle" id="fullscreenToggle" title="Toggle Fullscreen">
+            <i class="fas fa-expand"></i>
+        </button>
     </nav>
 
     <!-- Main Content -->
@@ -138,16 +158,6 @@
                 <div class="info-panel" id="infoPanel">
                     <h3 id="partTitle">Jantung Manusia</h3>
                     <p id="partDescription">Sentuh bagian jantung atau klik penanda untuk melihat informasi detail. Gunakan jari untuk memutar model 3D.</p>
-                    <div class="part-buttons">
-                        <button class="part-btn" data-part="atrium-kanan">Atrium Kanan</button>
-                        <button class="part-btn" data-part="atrium-kiri">Atrium Kiri</button>
-                        <button class="part-btn" data-part="ventrikel-kanan">Ventrikel Kanan</button>
-                        <button class="part-btn" data-part="ventrikel-kiri">Ventrikel Kiri</button>
-                        <button class="part-btn" data-part="aorta">Aorta</button>
-                        <button class="part-btn" data-part="vena-kava">Vena Kava</button>
-                        <button class="part-btn" data-part="arteri-pulmonalis">Arteri Pulmonalis</button>
-                        <button class="part-btn" data-part="vena-pulmonalis">Vena Pulmonalis</button>
-                    </div>
                 </div>
                 <div class="circulation-info">
                     <h4>Jenis Peredaran Darah</h4>
@@ -177,23 +187,92 @@
                 <div class="game-menu" id="gameMenu">
                     <h3>Pilih Permainan</h3>
                     <div class="game-options">
-                        <div class="game-option" onclick="startGame('quiz')">
+                        <div class="game-option" onclick="showNameInput('quiz')">
                             <div class="game-icon"><i class="fas fa-question-circle"></i></div>
                             <h4>Kuis Interaktif</h4>
                             <p>Jawab pertanyaan tentang sistem peredaran darah</p>
                             <span class="game-badge">10 Soal</span>
                         </div>
-                        <div class="game-option" onclick="startGame('matching')">
+                        <div class="game-option" onclick="showNameInput('matching')">
                             <div class="game-icon"><i class="fas fa-puzzle-piece"></i></div>
                             <h4>Cocokkan Gambar</h4>
                             <p>Pasangkan nama dengan bagian jantung</p>
                             <span class="game-badge">8 Pasangan</span>
                         </div>
-                        <div class="game-option" onclick="startGame('dragdrop')">
+                        <div class="game-option" onclick="showNameInput('dragdrop')">
                             <div class="game-icon"><i class="fas fa-hand-pointer"></i></div>
                             <h4>Drag & Drop</h4>
                             <p>Susun urutan peredaran darah</p>
                             <span class="game-badge">2 Level</span>
+                        </div>
+                        <div class="game-option" onclick="showNameInput('truefalse')">
+                            <div class="game-icon"><i class="fas fa-check-double"></i></div>
+                            <h4>Benar atau Salah</h4>
+                            <p>Tentukan pernyataan benar atau salah</p>
+                            <span class="game-badge">10 Soal</span>
+                        </div>
+                        <div class="game-option" onclick="showNameInput('fillblank')">
+                            <div class="game-icon"><i class="fas fa-pen-fancy"></i></div>
+                            <h4>Isi Titik-titik</h4>
+                            <p>Lengkapi kalimat dengan kata yang tepat</p>
+                            <span class="game-badge">8 Soal</span>
+                        </div>
+                    </div>
+                    <!-- Leaderboard Button -->
+                    <div class="leaderboard-btn-container">
+                        <button class="leaderboard-btn" onclick="showLeaderboard()">
+                            <i class="fas fa-trophy"></i> Lihat Papan Peringkat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Name Input Modal -->
+                <div class="name-input-modal" id="nameInputModal" style="display: none;">
+                    <div class="name-input-content">
+                        <div class="name-input-icon">
+                            <i class="fas fa-user-edit"></i>
+                        </div>
+                        <h3>Masukkan Namamu</h3>
+                        <p>Nama akan ditampilkan di papan peringkat</p>
+                        <input type="text" id="playerNameInput" placeholder="Ketik namamu di sini..." maxlength="20">
+                        <div class="name-input-buttons">
+                            <button class="name-cancel-btn" onclick="hideNameInput()">Batal</button>
+                            <button class="name-start-btn" onclick="confirmNameAndStart()">
+                                <i class="fas fa-play"></i> Mulai
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Modal -->
+                <div class="leaderboard-modal" id="leaderboardModal" style="display: none;">
+                    <div class="leaderboard-content">
+                        <button class="leaderboard-close" onclick="hideLeaderboard()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="leaderboard-header">
+                            <i class="fas fa-trophy"></i>
+                            <h3>Papan Peringkat</h3>
+                        </div>
+                        <div class="leaderboard-tabs">
+                            <button class="lb-tab active" data-game="quiz" onclick="switchLeaderboard('quiz')">
+                                <i class="fas fa-question-circle"></i> Kuis
+                            </button>
+                            <button class="lb-tab" data-game="matching" onclick="switchLeaderboard('matching')">
+                                <i class="fas fa-puzzle-piece"></i> Cocokkan
+                            </button>
+                            <button class="lb-tab" data-game="dragdrop" onclick="switchLeaderboard('dragdrop')">
+                                <i class="fas fa-hand-pointer"></i> Drag & Drop
+                            </button>
+                            <button class="lb-tab" data-game="truefalse" onclick="switchLeaderboard('truefalse')">
+                                <i class="fas fa-check-double"></i> B/S
+                            </button>
+                            <button class="lb-tab" data-game="fillblank" onclick="switchLeaderboard('fillblank')">
+                                <i class="fas fa-pen-fancy"></i> Isi
+                            </button>
+                        </div>
+                        <div class="leaderboard-list" id="leaderboardList">
+                            <!-- Leaderboard entries will be inserted here -->
                         </div>
                     </div>
                 </div>
@@ -248,6 +327,51 @@
                     </div>
                 </div>
 
+                <!-- True/False Game -->
+                <div class="game-area" id="truefalseGame" style="display: none;">
+                    <div class="game-header">
+                        <button class="back-btn" onclick="backToMenu()"><i class="fas fa-arrow-left"></i> Kembali</button>
+                        <div class="game-score">Skor: <span id="tfScore">0</span></div>
+                        <div class="game-progress">
+                            <span id="tfProgress">1</span>/10
+                        </div>
+                    </div>
+                    <div class="truefalse-container">
+                        <div class="tf-statement" id="tfStatement">
+                            <!-- Statement will be inserted here -->
+                        </div>
+                        <div class="tf-buttons">
+                            <button class="tf-btn true-btn" onclick="answerTrueFalse(true)">
+                                <i class="fas fa-check"></i> Benar
+                            </button>
+                            <button class="tf-btn false-btn" onclick="answerTrueFalse(false)">
+                                <i class="fas fa-times"></i> Salah
+                            </button>
+                        </div>
+                        <div class="tf-feedback" id="tfFeedback"></div>
+                    </div>
+                </div>
+
+                <!-- Fill in the Blank Game -->
+                <div class="game-area" id="fillblankGame" style="display: none;">
+                    <div class="game-header">
+                        <button class="back-btn" onclick="backToMenu()"><i class="fas fa-arrow-left"></i> Kembali</button>
+                        <div class="game-score">Skor: <span id="fbScore">0</span></div>
+                        <div class="game-progress">
+                            <span id="fbProgress">1</span>/8
+                        </div>
+                    </div>
+                    <div class="fillblank-container">
+                        <div class="fb-sentence" id="fbSentence">
+                            <!-- Sentence will be inserted here -->
+                        </div>
+                        <div class="fb-options" id="fbOptions">
+                            <!-- Word options will be inserted here -->
+                        </div>
+                        <div class="fb-feedback" id="fbFeedback"></div>
+                    </div>
+                </div>
+
                 <!-- Game Result -->
                 <div class="game-result" id="gameResult" style="display: none;">
                     <div class="result-content">
@@ -264,6 +388,13 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
+                        </div>
+                        <!-- Result Leaderboard Preview -->
+                        <div class="result-leaderboard" id="resultLeaderboard">
+                            <h4><i class="fas fa-trophy"></i> Top 5 Pemain</h4>
+                            <div class="result-lb-list" id="resultLbList">
+                                <!-- Top 5 will be inserted here -->
+                            </div>
                         </div>
                         <div class="result-buttons">
                             <button onclick="restartGame()"><i class="fas fa-redo"></i> Main Lagi</button>
@@ -411,6 +542,30 @@
             </div>
         </section>
     </main>
+
+    <!-- Bottom Navigation for Mobile -->
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="#home" class="bottom-nav-item active" data-section="home">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="#flipbook" class="bottom-nav-item" data-section="flipbook">
+            <i class="fas fa-book-open"></i>
+            <span>Materi</span>
+        </a>
+        <a href="#media3d" class="bottom-nav-item" data-section="media3d">
+            <i class="fas fa-cube"></i>
+            <span>3D</span>
+        </a>
+        <a href="#game" class="bottom-nav-item" data-section="game">
+            <i class="fas fa-gamepad"></i>
+            <span>Asesmen</span>
+        </a>
+        <a href="#refleksi" class="bottom-nav-item" data-section="refleksi">
+            <i class="fas fa-heart"></i>
+            <span>Refleksi</span>
+        </a>
+    </nav>
 
     <!-- Footer -->
     <footer class="footer">

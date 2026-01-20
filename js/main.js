@@ -4,7 +4,8 @@
 
 (function() {
     // DOM Elements
-    let loadingScreen, navToggle, navMenu, navLinks;
+    let loadingScreen, navToggle, navMenu, navLinks, bottomNavItems;
+    let fullscreenPrompt, enterFullscreenBtn, skipFullscreenBtn, fullscreenToggle;
 
     // Initialize application
     function init() {
@@ -13,12 +14,23 @@
         navToggle = document.getElementById('navToggle');
         navMenu = document.getElementById('navMenu');
         navLinks = document.querySelectorAll('.nav-link');
+        bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+        fullscreenPrompt = document.getElementById('fullscreen-prompt');
+        enterFullscreenBtn = document.getElementById('enterFullscreenBtn');
+        skipFullscreenBtn = document.getElementById('skipFullscreenBtn');
+        fullscreenToggle = document.getElementById('fullscreenToggle');
+
+        // Setup fullscreen prompt
+        setupFullscreenPrompt();
 
         // Setup loading screen
         hideLoadingScreen();
 
         // Setup navigation
         setupNavigation();
+
+        // Setup bottom navigation for mobile
+        setupBottomNavigation();
 
         // Setup smooth scroll
         setupSmoothScroll();
@@ -33,6 +45,95 @@
         optimizeForTouch();
 
         console.log('🫀 Sistem Peredaran Darah - Website Initialized');
+    }
+
+    // Setup fullscreen prompt and controls
+    function setupFullscreenPrompt() {
+        // Check if user already dismissed the prompt in this session
+        const promptDismissed = sessionStorage.getItem('fullscreenPromptDismissed');
+        
+        if (promptDismissed && fullscreenPrompt) {
+            fullscreenPrompt.classList.add('hidden');
+        }
+
+        // Enter fullscreen button
+        if (enterFullscreenBtn) {
+            enterFullscreenBtn.addEventListener('click', () => {
+                enterFullscreen();
+                hideFullscreenPrompt();
+            });
+        }
+
+        // Skip button
+        if (skipFullscreenBtn) {
+            skipFullscreenBtn.addEventListener('click', () => {
+                hideFullscreenPrompt();
+            });
+        }
+
+        // Fullscreen toggle in navbar
+        if (fullscreenToggle) {
+            fullscreenToggle.addEventListener('click', toggleFullscreen);
+            
+            // Update icon based on fullscreen state
+            document.addEventListener('fullscreenchange', updateFullscreenIcon);
+            document.addEventListener('webkitfullscreenchange', updateFullscreenIcon);
+        }
+    }
+
+    // Hide fullscreen prompt
+    function hideFullscreenPrompt() {
+        if (fullscreenPrompt) {
+            fullscreenPrompt.classList.add('hidden');
+            sessionStorage.setItem('fullscreenPromptDismissed', 'true');
+        }
+    }
+
+    // Enter fullscreen mode
+    function enterFullscreen() {
+        const elem = document.documentElement;
+        
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) { /* Safari */
+            elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) { /* IE11 */
+            elem.msRequestFullscreen();
+        }
+    }
+
+    // Exit fullscreen mode
+    function exitFullscreen() {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) { /* Safari */
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) { /* IE11 */
+            document.msExitFullscreen();
+        }
+    }
+
+    // Toggle fullscreen
+    function toggleFullscreen() {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            enterFullscreen();
+        } else {
+            exitFullscreen();
+        }
+    }
+
+    // Update fullscreen toggle icon
+    function updateFullscreenIcon() {
+        if (!fullscreenToggle) return;
+        
+        const icon = fullscreenToggle.querySelector('i');
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            icon.className = 'fas fa-compress';
+            fullscreenToggle.title = 'Keluar Fullscreen';
+        } else {
+            icon.className = 'fas fa-expand';
+            fullscreenToggle.title = 'Masuk Fullscreen';
+        }
     }
 
     // Hide loading screen
@@ -96,14 +197,25 @@
         });
     }
 
+    // Setup bottom navigation for mobile
+    function setupBottomNavigation() {
+        bottomNavItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('data-section');
+                navigateTo(targetId);
+            });
+        });
+    }
+
     // Navigate to section
     function navigateTo(sectionId) {
         // Update URL hash
         history.pushState(null, null, `#${sectionId}`);
 
-        // Stop 3D audio when leaving media3d section
+        // Stop all 3D audio when leaving media3d section
         if (typeof Heart3DModule !== 'undefined') {
-            Heart3DModule.stopHeartbeat();
+            Heart3DModule.stopAllAudio();
         }
 
         // Hide all sections
@@ -126,10 +238,16 @@
             });
         }
 
-        // Update nav links
+        // Update nav links (top navbar)
         navLinks.forEach(link => {
             const linkTarget = link.getAttribute('href').substring(1);
             link.classList.toggle('active', linkTarget === sectionId);
+        });
+
+        // Update bottom nav items
+        bottomNavItems.forEach(item => {
+            const itemTarget = item.getAttribute('data-section');
+            item.classList.toggle('active', itemTarget === sectionId);
         });
     }
 

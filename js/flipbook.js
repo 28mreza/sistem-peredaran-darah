@@ -8,12 +8,12 @@ const FlipbookModule = (function() {
         {
             title: "Selamat Datang!",
             content: `
-                <div style="text-align: center; padding-top: 50px;">
-                    <div style="font-size: 80px; margin-bottom: 20px;">❤️</div>
-                    <h2 style="color: #e74c3c; font-size: 2rem; margin-bottom: 20px;">Sistem Peredaran Darah</h2>
-                    <p style="font-size: 1.2rem; color: #666;">Mari belajar tentang sistem yang luar biasa ini!</p>
-                    <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
-                        <p style="font-style: italic;">"Jantung adalah mesin kehidupan yang bekerja tanpa henti untuk kita."</p>
+                <div class="welcome-page">
+                    <div class="welcome-icon">❤️</div>
+                    <h2>Sistem Peredaran Darah</h2>
+                    <p class="welcome-subtitle">Mari belajar tentang sistem yang luar biasa ini!</p>
+                    <div class="welcome-quote">
+                        <p>"Jantung adalah mesin kehidupan yang bekerja tanpa henti untuk kita."</p>
                     </div>
                 </div>
             `
@@ -33,7 +33,7 @@ const FlipbookModule = (function() {
                     <li>🌡️ Membantu mengatur suhu tubuh</li>
                 </ul>
                 
-                <div style="background: #e8f4f8; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                <div class="info-box tip">
                     <strong>💡 Tahukah kamu?</strong><br>
                     Dalam satu hari, jantung memompa sekitar 7.500 liter darah!
                 </div>
@@ -65,21 +65,21 @@ const FlipbookModule = (function() {
                 <h2>💓 Bagian-bagian Jantung</h2>
                 <p>Jantung memiliki 4 ruang utama:</p>
                 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
-                    <div style="background: #ffebee; padding: 15px; border-radius: 10px;">
-                        <h4 style="color: #c62828;">Atrium Kanan</h4>
+                <div class="heart-chambers-grid">
+                    <div class="chamber-card chamber-right">
+                        <h4>Atrium Kanan</h4>
                         <p>Menerima darah kotor dari seluruh tubuh melalui vena kava.</p>
                     </div>
-                    <div style="background: #e3f2fd; padding: 15px; border-radius: 10px;">
-                        <h4 style="color: #1565c0;">Atrium Kiri</h4>
+                    <div class="chamber-card chamber-left">
+                        <h4>Atrium Kiri</h4>
                         <p>Menerima darah bersih dari paru-paru melalui vena pulmonalis.</p>
                     </div>
-                    <div style="background: #ffebee; padding: 15px; border-radius: 10px;">
-                        <h4 style="color: #c62828;">Ventrikel Kanan</h4>
+                    <div class="chamber-card chamber-right">
+                        <h4>Ventrikel Kanan</h4>
                         <p>Memompa darah kotor ke paru-paru melalui arteri pulmonalis.</p>
                     </div>
-                    <div style="background: #e3f2fd; padding: 15px; border-radius: 10px;">
-                        <h4 style="color: #1565c0;">Ventrikel Kiri</h4>
+                    <div class="chamber-card chamber-left">
+                        <h4>Ventrikel Kiri</h4>
                         <p>Memompa darah bersih ke seluruh tubuh melalui aorta.</p>
                     </div>
                 </div>
@@ -94,8 +94,8 @@ const FlipbookModule = (function() {
                 <p>Peredaran darah besar adalah aliran darah dari jantung ke seluruh tubuh dan kembali ke jantung.</p>
                 
                 <h3>Urutan Peredaran Darah Besar:</h3>
-                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                    <ol style="margin-left: 20px; line-height: 2;">
+                <div class="circulation-box">
+                    <ol>
                         <li>Ventrikel kiri berkontraksi</li>
                         <li>Darah bersih (kaya O₂) → Aorta</li>
                         <li>Aorta → Arteri → Kapiler seluruh tubuh</li>
@@ -105,7 +105,7 @@ const FlipbookModule = (function() {
                     </ol>
                 </div>
                 
-                <div style="text-align: center; font-size: 1.1rem; font-weight: bold; color: #e74c3c;">
+                <div class="flow-text red">
                     Ventrikel Kiri → Aorta → Seluruh Tubuh → Vena Kava → Atrium Kanan
                 </div>
             `
@@ -117,8 +117,8 @@ const FlipbookModule = (function() {
                 <p>Peredaran darah kecil adalah aliran darah dari jantung ke paru-paru dan kembali ke jantung.</p>
                 
                 <h3>Urutan Peredaran Darah Kecil:</h3>
-                <div style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                    <ol style="margin-left: 20px; line-height: 2;">
+                <div class="circulation-box green">
+                    <ol>
                         <li>Ventrikel kanan berkontraksi</li>
                         <li>Darah kotor (kaya CO₂) → Arteri pulmonalis</li>
                         <li>Arteri pulmonalis → Paru-paru</li>
@@ -128,7 +128,7 @@ const FlipbookModule = (function() {
                     </ol>
                 </div>
                 
-                <div style="text-align: center; font-size: 1.1rem; font-weight: bold; color: #27ae60;">
+                <div class="flow-text green">
                     Ventrikel Kanan → Arteri Pulmonalis → Paru-paru → Vena Pulmonalis → Atrium Kiri
                 </div>
             `
@@ -172,20 +172,20 @@ const FlipbookModule = (function() {
                 <p>Golongan darah dibedakan berdasarkan jenis antigen pada permukaan sel darah merah.</p>
                 
                 <h3>Sistem ABO:</h3>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
-                    <div style="background: #ffcdd2; padding: 15px; border-radius: 10px; text-align: center;">
+                <div class="blood-type-grid">
+                    <div class="blood-card blood-a">
                         <h4>Golongan A</h4>
                         <p>Antigen A</p>
                     </div>
-                    <div style="background: #bbdefb; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div class="blood-card blood-b">
                         <h4>Golongan B</h4>
                         <p>Antigen B</p>
                     </div>
-                    <div style="background: #c8e6c9; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div class="blood-card blood-ab">
                         <h4>Golongan AB</h4>
                         <p>Antigen A & B</p>
                     </div>
-                    <div style="background: #fff9c4; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div class="blood-card blood-o">
                         <h4>Golongan O</h4>
                         <p>Tanpa Antigen</p>
                     </div>
@@ -218,7 +218,7 @@ const FlipbookModule = (function() {
                 <h3>5. Varises</h3>
                 <p>Pelebaran pembuluh vena, biasanya di kaki.</p>
                 
-                <div style="background: #fff3e0; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                <div class="info-box warning">
                     <strong>🛡️ Pencegahan:</strong><br>
                     Makan makanan bergizi, olahraga teratur, hindari rokok, dan kelola stres.
                 </div>
@@ -249,11 +249,11 @@ const FlipbookModule = (function() {
                     <li>Kelola stres dengan baik</li>
                 </ul>
                 
-                <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin-top: 15px; text-align: center;">
-                    <p style="font-size: 1.2rem; font-weight: bold; color: #2e7d32;">
+                <div class="info-box success" style="text-align: center;">
+                    <p style="font-size: 1.1rem; font-weight: bold; color: #2e7d32; margin-bottom: 8px;">
                         "Jantung yang sehat adalah kunci hidup yang berkualitas!"
                     </p>
-                    <p>🤲 Berdoalah kepada Allah untuk kesehatan</p>
+                    <p style="margin-bottom: 0;">🤲 Berdoalah kepada Allah untuk kesehatan</p>
                 </div>
             `
         }
@@ -332,7 +332,7 @@ const FlipbookModule = (function() {
             nextBtn.addEventListener('click', nextPage);
         }
 
-        // Touch/swipe support
+        // Touch/swipe support for mobile
         let touchStartX = 0;
         let touchEndX = 0;
 
@@ -345,9 +345,56 @@ const FlipbookModule = (function() {
             handleSwipe();
         }, { passive: true });
 
+        // Mouse drag support for laptop/desktop
+        let mouseStartX = 0;
+        let mouseEndX = 0;
+        let isDragging = false;
+
+        flipbookElement.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            mouseStartX = e.clientX;
+            flipbookElement.style.cursor = 'grabbing';
+        });
+
+        flipbookElement.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+        });
+
+        flipbookElement.addEventListener('mouseup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            mouseEndX = e.clientX;
+            flipbookElement.style.cursor = 'grab';
+            handleMouseSwipe();
+        });
+
+        flipbookElement.addEventListener('mouseleave', (e) => {
+            if (isDragging) {
+                isDragging = false;
+                mouseEndX = e.clientX;
+                flipbookElement.style.cursor = 'grab';
+                handleMouseSwipe();
+            }
+        });
+
+        // Set initial cursor style
+        flipbookElement.style.cursor = 'grab';
+
         function handleSwipe() {
             const swipeThreshold = 50;
             const diff = touchStartX - touchEndX;
+            
+            if (diff > swipeThreshold) {
+                nextPage();
+            } else if (diff < -swipeThreshold) {
+                prevPage();
+            }
+        }
+
+        function handleMouseSwipe() {
+            const swipeThreshold = 50;
+            const diff = mouseStartX - mouseEndX;
             
             if (diff > swipeThreshold) {
                 nextPage();
